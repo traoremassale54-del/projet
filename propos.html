@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="stylesheet" href="propos.css">
+       <title>À PROPOS - YEELEN PROD</title>
+ 
+</head>
+<body>
+    <header>
+        <div class="logo">
+              <a href="index.html">   <img src="./assets/images/logo.png" alt="Yeelen PROD"></a> 
+        </div>
+        <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="nav" id="nav">
+            <a href="index.html">ACCUEIL</a>
+            <a class="active" href="propos.html">À PROPOS</a>
+            <a href="services.html">NOS SERVICES</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="service">
+            <h3 class="h3">À PROPOS DE YEELEN PROD</h3>
+            <hr>
+        </div>
+
+        <div class="content-card">
+            <div class="p">
+                <p>
+                    Yeelen Prod est une société de production audiovisuelle basée au Mali, dédiée à la création, la diffusion et la valorisation de contenus culturels et cinématographiques.
+                </p>
+
+                <div class="mission-text">
+                    Notre mission est de donner vie à des histoires fortes et inspirantes à travers :
+                </div>
+
+                <ul>
+                    <li>La production de films, documentaires, séries et toutes œuvres audiovisuelles</li>
+                    <li>La distribution, la vente, la location et la diffusion de contenus audiovisuels</li>
+                    <li>L'organisation d'événements culturels tels que projections, ateliers et formations liés au cinéma</li>
+                    <li>Et plus largement, toute activité en lien direct ou indirect avec l'audiovisuel</li>
+                </ul>
+
+                <p>
+                    Chez Yeelen Prod, nous croyons au pouvoir de l'image comme outil de transformation sociale, d'éducation et de divertissement. À travers nos créations, nous mettons en lumière des récits authentiques, porteurs de sens et ancrés dans la réalité de nos communautés.
+                </p>
+
+                <div class="vision-section">
+                    <div class="vision-title">Notre vision :</div>
+                    <p>Devenir un acteur incontournable du cinéma et de l'audiovisuel en Afrique, en faisant rayonner la créativité malienne sur les scènes nationales et internationales.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Yeelen Prod - Tous droits réservés | Créé par Traore Massale</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('nav');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            nav.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        }
+
+        // Fermer le menu mobile en cliquant sur un lien
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                const nav = document.getElementById('nav');
+                const menuToggle = document.getElementById('menuToggle');
+                nav.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Animation des cartes au scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.8s ease forwards';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.content-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Fermer le menu mobile en cliquant ailleurs
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('nav');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            if (!event.target.closest('header')) {
+                nav.classList.remove('active');
+                menuToggle.classList.remove('active');
+            }
+        });
+
+        // Smooth scrolling pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

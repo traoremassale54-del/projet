@@ -1,0 +1,329 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACT - Yeelen Prod</title>
+    <link rel="stylesheet" href="contact.css">
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+               <a href="index.html">   <img src="./assets/images/logo.png" alt="Yeelen PROD"></a> 
+        </div>
+        <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="nav" id="nav">
+            <a href="index.html">ACCUEIL</a>
+            <a href="propos.html">À PROPOS</a>
+            <a href="services.html">NOS SERVICES</a>
+            <a class="active" href="contact.html">CONTACT</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="contact-container">
+            <div class="contact-header">
+                <h2>Contactez-nous</h2>
+            </div>
+            
+            <div class="email-info">
+                <p>📧 Mail: yeelenprod2025@gmail.com</p>
+            </div>
+
+            <form id="contact-form">
+                <div class="form-group">
+                    <input type="text" id="nom" name="from_name" placeholder="Nom" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="prenom" name="from_prenom" placeholder="Prénom" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" id="email" name="from_email" placeholder="votreemail@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <textarea id="message" name="message" rows="5" required placeholder="Écrivez votre message ici..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    Envoyer le message
+                </button>
+            </form>
+
+            <div id="form-message"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Yeelen Prod - Tous droits réservés | Créé par Traore Massale</p>
+    </footer>
+
+    <script>
+        // Configuration EmailJS - Remplacez par vos vraies clés
+      
+ const EMAILJS_CONFIG = {
+            serviceId: 'Caporal5.2',
+            templateId: 'template_p0tf0zn',
+            publicKey: 'hGv8hDNMgH_Qq5RyF'
+        };
+        // Initialisation d'EmailJS
+        (function() {
+            emailjs.init(EMAILJS_CONFIG.publicKey);
+        })();
+
+        function toggleMenu() {
+            const nav = document.getElementById('nav');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            nav.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        }
+
+        // Fermer le menu mobile en cliquant sur un lien
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                const nav = document.getElementById('nav');
+                const menuToggle = document.getElementById('menuToggle');
+                nav.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Fermer le menu mobile en cliquant ailleurs
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('nav');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            if (!event.target.closest('header')) {
+                nav.classList.remove('active');
+                menuToggle.classList.remove('active');
+            }
+        });
+
+        // Smooth scrolling pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Fonction pour afficher les messages
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('form-message');
+            messageDiv.innerHTML = `<div class="${type}-message">${message}</div>`;
+            
+            // Supprimer le message après 5 secondes
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        // Fonction pour valider l'email
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Fonction pour valider le formulaire
+        function validateForm(formData) {
+            const nom = formData.get('from_name').trim();
+            const prenom = formData.get('from_prenom').trim();
+            const email = formData.get('from_email').trim();
+            const message = formData.get('message').trim();
+
+            if (nom.length < 2) {
+                throw new Error('Le nom doit contenir au moins 2 caractères');
+            }
+
+            if (prenom.length < 2) {
+                throw new Error('Le prénom doit contenir au moins 2 caractères');
+            }
+
+            if (!isValidEmail(email)) {
+                throw new Error('Veuillez entrer une adresse email valide');
+            }
+
+            if (message.length < 10) {
+                throw new Error('Le message doit contenir au moins 10 caractères');
+            }
+
+            return true;
+        }
+
+        // Fonction principale d'envoi d'email avec EmailJS
+        async function sendEmail(formElement) {
+            try {
+                const response = await emailjs.sendForm(
+                    EMAILJS_CONFIG.serviceId,
+                    EMAILJS_CONFIG.templateId,
+                    formElement,
+                    EMAILJS_CONFIG.publicKey
+                );
+
+                console.log('Email envoyé avec succès:', response);
+                return response;
+
+            } catch (error) {
+                console.error('Erreur lors de l\'envoi:', error);
+                
+                // Messages d'erreur personnalisés selon le type d'erreur
+                if (error.status === 400) {
+                    throw new Error('Erreur de configuration. Veuillez contacter l\'administrateur.');
+                } else if (error.status === 402) {
+                    throw new Error('Limite d\'envoi atteinte. Veuillez réessayer plus tard.');
+                } else if (error.status === 422) {
+                    throw new Error('Données du formulaire invalides.');
+                } else {
+                    throw new Error('Erreur réseau. Vérifiez votre connexion internet.');
+                }
+            }
+        }
+
+        // Gestionnaire de soumission du formulaire
+        document.getElementById('contact-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const formData = new FormData(this);
+            
+            try {
+                // Valider le formulaire
+                validateForm(formData);
+                
+                // Afficher l'état de chargement
+                submitBtn.classList.add('loading');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span>Envoi en cours...</span>';
+                
+                // Envoyer l'email
+                await sendEmail(this);
+                
+                // Succès
+                showMessage('✅ Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.', 'success');
+                this.reset();
+                
+            } catch (error) {
+                // Erreur
+                showMessage('❌ ' + error.message, 'error');
+                console.error('Erreur:', error);
+                
+            } finally {
+                // Restaurer le bouton
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Envoyer le message';
+            }
+        });
+
+        // Fonction de debug pour vérifier la configuration
+        function checkEmailJSConfig() {
+            if (EMAILJS_CONFIG.serviceId === 'Caporal5.2' || 
+                EMAILJS_CONFIG.templateId === 'template_p0tf0zn' || 
+                EMAILJS_CONFIG.publicKey === 'hGv8hDNMgH_Qq5RyF') {
+                console.warn('⚠️ Configuration EmailJS non mise à jour. Remplacez les valeurs par défaut.');
+                showMessage('⚠️ Configuration email en cours de mise à jour. Contactez-nous directement à yeelenprod2025@gmail.com', 'warning');
+            }
+        }
+
+        // Animation au scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.8s ease forwards';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.contact-container').forEach(container => {
+            observer.observe(container);
+        });
+
+        // Vérifier la configuration au chargement (en mode développement)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Décommentez la ligne suivante pour activer les vérifications de debug
+            // checkEmailJSConfig();
+        });
+
+        // Fonction utilitaire pour tester la connexion EmailJS
+        window.testEmailJS = function() {
+            emailjs.send(
+                EMAILJS_CONFIG.serviceId,
+                EMAILJS_CONFIG.templateId,
+                {
+                    from_name: 'Test',
+                    from_prenom: 'User',
+                    from_email: 'test@example.com',
+                    message: 'Test de connexion EmailJS'
+                },
+                EMAILJS_CONFIG.publicKey
+            )
+            .then(function(response) {
+                console.log('Test réussi:', response);
+                alert('Configuration EmailJS OK !');
+            })
+            .catch(function(error) {
+                console.error('Test échoué:', error);
+                alert('Erreur de configuration EmailJS');
+            });
+        };
+    </script>
+
+    <style>
+        /* Styles pour les messages */
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .warning-message {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        /* Style pour le bouton en état de chargement */
+        .submit-btn.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
+</body>
+</html>
